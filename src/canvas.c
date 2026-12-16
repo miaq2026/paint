@@ -77,6 +77,17 @@ void draw_line(Canvas *c, int x0, int y0, int x1, int y1) {
     }
 }
 
+void draw_rect(Canvas *c, int x0, int y0, int x1, int y1) {
+    draw_line(c, x0, y0, x0, y1);
+    draw_line(c, x0, y0, x1, y0);
+    draw_line(c, x1, y0, x1, y1);
+    draw_line(c, x0, y1, x1, y1);
+}
+
+void draw_circle(Canvas *c, int x0, int y0, int r) {
+    
+}
+
 // 以下は ANSI エスケープシーケンスによる画面の制御
 void rewind_screen(int line) {
     printf("\x1b[%dA", line);
