@@ -55,11 +55,11 @@ static Result draw_command(const char *command, Canvas *c) {
 
     if (strcmp(s, "circle") == 0) {
         int p[4];  // p[0]: x0, p[1]: y0, p[2]: r
-        const Result r = read_int_args(p, );
+        const Result r = read_int_args(p, 3);
         if (r != DRAWN) {
             return r;
         }
-        draw_circle(c, p[0], p[1], p[2],);
+        draw_circle(c, p[0], p[1], p[2]);
         return DRAWN;
     }
 

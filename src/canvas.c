@@ -85,7 +85,19 @@ void draw_rect(Canvas *c, int x0, int y0, int x1, int y1) {
 }
 
 void draw_circle(Canvas *c, int x0, int y0, int r) {
-    
+    int min_r = (5 * r - 3) * (5 * r - 3);
+    int max_r = (5 * r + 3) * (5 * r + 3);
+
+    for (int y = y0 - r; y <= y0 + r; y++) {
+        for (int x = x0 - r; x <= x0 + r; x++) {
+            int kx = x - x0;
+            int ky = y - y0;
+            int d2 = 25 * (kx * kx + ky * ky);
+            if (min_r < d2 && d2 < max_r) {
+                draw_point(c, x, y);
+            }
+        }
+    }
 }
 
 // 以下は ANSI エスケープシーケンスによる画面の制御
